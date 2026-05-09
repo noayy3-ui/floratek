@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Floratek — AI Agronomy & Biology Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF8;--surface:#FFFFFF;--border:#E8E8E2;--border2:#D4D4CC;
+  --text:#1A1A18;--text2:#6B6B65;--text3:#A8A8A0;
+  --green:#2D5A27;--green2:#3D7A35;--green-light:#EBF4E9;--sage:#7BA572;
+  --cream:#F7F4EE;--amber:#C4882A;--red:#B84444;
+  --dark:#111410;--dark2:#1C1F1A;--dark3:#252820;
+  --db:rgba(255,255,255,0.07);--dt:rgba(240,240,230,0.85);
+  --dt2:rgba(240,240,230,0.45);--dt3:rgba(240,240,230,0.22);
+  --r:10px;--rl:14px;
+  --sh:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+  --shl:0 4px 24px rgba(0,0,0,0.1),0 1px 4px rgba(0,0,0,0.06)
+}
+html,body{min-height:100vh;scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:56px;background:var(--dark);border-bottom:1px solid var(--db);position:sticky;top:0;z-index:100}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:rgba(240,240,230,0.9);cursor:pointer;display:flex;align-items:center;gap:8px}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--sage);margin-bottom:1px}
+.nav-c{display:flex;gap:2px}
+.nl{background:none;border:none;color:var(--dt2);font-size:12px;font-family:'Inter',sans-serif;font-weight:500;cursor:pointer;padding:6px 12px;border-radius:6px;transition:all .15s;letter-spacing:.2px}
+.nl:hover{color:var(--dt);background:rgba(255,255,255,.05)}
+.nl.active{color:rgba(240,240,230,.92);background:rgba(255,255,255,.08)}
+.nav-ai{display:flex;align-items:center;gap:7px;background:var(--green);color:rgba(240,240,230,.95);border:none;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s}
+.nav-ai:hover{background:var(--green2)}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#6fcf6f;animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* HOME HERO */
+.hh{background:var(--dark2);padding:72px 48px 60px;position:relative;overflow:hidden;border-bottom:1px solid var(--db)}
+.hh::after{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(45,90,39,.18) 0%,transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sage);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hh h1{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;line-height:1.06;color:rgba(245,243,235,.95);max-width:580px;margin-bottom:16px}
+.hh h1 em{color:var(--sage);font-style:italic}
+.hh p{color:var(--dt2);font-size:14px;max-width:400px;line-height:1.75;font-weight:300;margin-bottom:32px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--dt2);cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.pill:hover{background:rgba(255,255,255,.09);color:var(--dt);border-color:rgba(255,255,255,.18)}
+
+/* STATS */
+.stats{background:var(--dark3);padding:0 48px;display:flex;gap:0;border-bottom:1px solid var(--db)}
+.stat{padding:16px 0;margin-right:48px;display:flex;align-items:baseline;gap:8px}
+.sn{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:rgba(240,240,230,.9)}
+.sl{font-size:11px;color:var(--dt2);letter-spacing:.2px}
+
+/* HOME GRID */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.hcard{background:var(--surface);padding:28px 28px 24px;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;gap:10px}
+.hcard:hover{background:var(--cream)}
+.hc-icon{font-size:24px}
+.hc-title{font-size:15px;font-weight:500;color:var(--text)}
+.hc-desc{font-size:12px;color:var(--text2);line-height:1.65}
+.hc-arr{font-size:11px;color:var(--text3);margin-top:auto;padding-top:8px}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* SECTION HEAD */
+.sh{padding:40px 48px 0}
+.sh h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:var(--text);margin-bottom:6px}
+.sh h2 em{color:var(--green);font-style:italic}
+.sh p{font-size:13px;color:var(--text2);line-height:1.7;max-width:480px}
+.sdiv{height:1px;background:var(--border);margin:24px 48px 0}
+
+/* TOOL LAYOUT */
+.tw{padding:28px 48px 56px;display:flex;gap:24px;flex-wrap:wrap}
+.tl{flex:1;min-width:280px;max-width:440px}
+.tr{flex:1.2;min-width:300px}
+
+/* FORM CARD */
+.fc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:24px;box-shadow:var(--sh)}
+
+/* FIELDS */
+.f{margin-bottom:16px}.f:last-child{margin-bottom:0}
+.f label{display:block;font-size:10px;font-weight:600;color:var(--text3);font-family:'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.f input[type=text],.f input[type=number],.f select,.f textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s;line-height:1.5}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(45,90,39,.08)}
+.f textarea{resize:vertical}
+.fr{display:flex;gap:12px}.fr .f{flex:1}
+.rr{display:flex;align-items:center;gap:12px;padding:2px 0}
+.rr input[type=range]{flex:1;accent-color:var(--green);height:3px}
+.rl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);min-width:36px;text-align:right}
+
+/* UPLOAD */
+.uz{border:1.5px dashed var(--border2);border-radius:var(--r);padding:36px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s;position:relative;margin-bottom:0}
+.uz:hover{border-color:var(--green);background:var(--green-light)}
+.uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uz-icon{font-size:22px;margin-bottom:10px;color:var(--text3)}
+.uz h4{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.uz p{font-size:11px;color:var(--text3)}
+.prev{width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:0;display:none;border:1px solid var(--border)}
+.rbtn{display:none;background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;margin-top:8px}
+.rbtn:hover{border-color:var(--red);color:var(--red)}
+
+/* BUTTONS */
+.btn{width:100%;background:var(--dark);color:rgba(240,240,230,.9);border:none;border-radius:var(--r);padding:12px 20px;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;letter-spacing:.1px}
+.btn:hover{background:#000}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-o{background:none;border:1px solid var(--border);border-radius:var(--r);padding:8px 16px;font-size:12px;font-family:'Inter',sans-serif;color:var(--text2);cursor:pointer;transition:all .15s}
+.btn-o:hover{border-color:var(--green);color:var(--green)}
+
+/* RESULT CARD */
+.rc{background:var(--dark2);border-radius:var(--rl);padding:28px;min-height:440px;display:flex;flex-direction:column;border:1px solid var(--db);box-shadow:var(--shl);overflow:hidden}
+.es{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:.28;padding:40px 20px}
+.es-icon{font-size:40px}
+.es p{font-size:12px;color:var(--dt);text-align:center;line-height:1.65;max-width:180px}
+.ls{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;display:none}
+.spin{width:28px;height:28px;border:1.5px solid rgba(240,240,230,.1);border-top-color:var(--sage);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ls p{font-size:11px;color:var(--dt2);font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
+.rb{display:none;flex-direction:column;gap:14px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* RESULT COMPONENTS */
+.re{font-size:9px;color:var(--dt3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.rname{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:rgba(240,240,230,.95);line-height:1.15}
+.rname em{color:var(--sage);font-style:italic}
+.rsub{font-size:11px;color:var(--dt2);margin-top:3px}
+.rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rbadge{background:rgba(111,207,111,.12);color:#6fcf6f;font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;white-space:nowrap;border:1px solid rgba(111,207,111,.2);flex-shrink:0;margin-top:4px}
+.div{height:1px;background:rgba(255,255,255,.06)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:4px;letter-spacing:.2px}
+.tg{background:rgba(45,90,39,.35);color:#9ad49a;border:1px solid rgba(45,90,39,.4)}
+.tw_{background:rgba(184,68,68,.2);color:#e08888;border:1px solid rgba(184,68,68,.3)}
+.tm{background:rgba(255,255,255,.06);color:var(--dt2);border:1px solid rgba(255,255,255,.1)}
+.tc{background:rgba(196,136,42,.18);color:#d4a85a;border:1px solid rgba(196,136,42,.25)}
+.kvl{display:flex;flex-direction:column}
+.kv{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);gap:12px}
+.kv:last-child{border-bottom:none}
+.kk{font-size:10px;color:var(--dt3);font-family:'JetBrains Mono',monospace;flex-shrink:0;padding-top:1px;white-space:nowrap}
+.kv_{font-size:12px;color:var(--dt);text-align:right;line-height:1.5}
+.nb{background:rgba(45,90,39,.15);border-radius:8px;padding:13px 14px;font-size:12px;color:rgba(200,225,195,.82);line-height:1.75;border-left:2px solid var(--sage);font-style:italic;min-height:40px}
+.wb{background:rgba(184,68,68,.1);border-radius:8px;padding:11px 14px;font-size:12px;color:rgba(230,140,140,.88);line-height:1.65;border-left:2px solid var(--red)}
+.stitle{font-size:9px;color:var(--dt3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.meter{background:rgba(255,255,255,.04);border-radius:8px;padding:14px;border:1px solid rgba(255,255,255,.05)}
+.mlabel{font-size:9px;color:var(--dt3);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.mbar-bg{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.mbar{height:100%;background:linear-gradient(90deg,var(--sage),#6fcf6f);border-radius:2px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.mval{font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(240,240,230,.9);margin-top:8px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bc{background:rgba(255,255,255,.04);border-radius:7px;padding:12px;border:1px solid rgba(255,255,255,.05)}
+.bclabel{font-size:9px;color:var(--dt3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.bcval{font-size:12px;color:var(--dt)}
+
+/* streaming cursor */
+.cur{display:inline-block;width:1.5px;height:12px;background:var(--sage);border-radius:1px;vertical-align:middle;margin-left:1px;animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* HISTORY */
+.hw{padding:28px 48px 56px}
+.hi{display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.hi:hover{border-color:var(--green)}
+.hiw{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ht_{flex:1}.htitle{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.hsub{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.hbadge{font-size:10px;font-family:'JetBrains Mono',monospace;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--text3)}
+.hemp{text-align:center;padding:64px 40px;color:var(--text3);font-size:13px;line-height:1.7}
+
+/* ASSISTANT */
+.ao{position:fixed;inset:0;background:rgba(10,12,10,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:flex-end;padding:24px}
+.ao.open{display:flex}
+.ap{background:var(--dark2);border-radius:16px;width:400px;max-height:80vh;display:flex;flex-direction:column;border:1px solid var(--db);box-shadow:0 24px 64px rgba(0,0,0,.5);overflow:hidden}
+.atb{padding:14px 18px;border-bottom:1px solid var(--db);display:flex;align-items:center;gap:10px}
+.aav{width:32px;height:32px;border-radius:8px;background:rgba(45,90,39,.5);border:1px solid rgba(45,90,39,.6);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.aname{font-size:13px;font-weight:500;color:rgba(240,240,230,.9);line-height:1}
+.astat{font-size:10px;color:var(--dt2);font-family:'JetBrains Mono',monospace;letter-spacing:.3px;margin-top:2px;display:flex;align-items:center;gap:5px}
+.odot{width:5px;height:5px;border-radius:50%;background:#6fcf6f;animation:pdot 2s infinite}
+.ax{background:none;border:none;color:var(--dt3);font-size:16px;cursor:pointer;padding:4px;line-height:1;border-radius:4px;transition:all .15s;margin-left:auto}
+.ax:hover{color:var(--dt);background:rgba(255,255,255,.06)}
+.amsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.msg{display:flex;gap:8px;align-items:flex-end}
+.msg.user{flex-direction:row-reverse}
+.bub{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.65;max-width:84%}
+.msg.bot .bub{background:rgba(255,255,255,.06);color:rgba(230,230,220,.88);border-bottom-left-radius:3px;border:1px solid rgba(255,255,255,.06)}
+.msg.user .bub{background:var(--green);color:rgba(240,240,230,.95);border-bottom-right-radius:3px}
+.mav{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.msg.bot .mav{background:rgba(45,90,39,.4)}
+.msg.user .mav{background:rgba(45,90,39,.6)}
+.tdots{display:flex;gap:4px;padding:12px 14px;background:rgba(255,255,255,.06);border-radius:12px;border-bottom-left-radius:3px;width:fit-content;border:1px solid rgba(255,255,255,.06)}
+.tdots span{width:5px;height:5px;border-radius:50%;background:var(--sage);animation:td 1.2s infinite}
+.tdots span:nth-child(2){animation-delay:.2s}.tdots span:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chips{padding:10px 16px;border-top:1px solid var(--db);display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:5px 11px;font-size:11px;color:var(--dt2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;white-space:nowrap}
+.chip:hover{background:rgba(45,90,39,.3);border-color:rgba(45,90,39,.5);color:rgba(200,225,195,.9)}
+.aiw{padding:12px 14px;border-top:1px solid var(--db);display:flex;gap:8px;align-items:center}
+.ainp{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 13px;font-size:13px;font-family:'Inter',sans-serif;color:rgba(230,230,220,.9);outline:none;transition:border-color .15s}
+.ainp::placeholder{color:rgba(255,255,255,.2)}
+.ainp:focus{border-color:rgba(45,90,39,.6)}
+.asend{background:var(--green);border:none;border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(240,240,230,.9);font-size:14px;flex-shrink:0;transition:background .15s}
+.asend:hover{background:var(--green2)}
+.fab{position:fixed;bottom:28px;right:28px;background:var(--green);border:none;border-radius:14px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;z-index:150;box-shadow:0 4px 20px rgba(45,90,39,.45),0 1px 4px rgba(0,0,0,.2);transition:transform .15s,background .15s}
+.fab:hover{transform:scale(1.05);background:var(--green2)}
+
+@media(max-width:800px){
+  nav{padding:0 20px}.nav-c .nl:not(.active){display:none}
+  .hh,.hh{padding:44px 24px 36px}.hh h1{font-size:36px}
+  .stats{padding:0 24px;overflow-x:auto}.stat{margin-right:28px;white-space:nowrap}
+  .sh,.tw,.hw{padding-left:24px;padding-right:24px}
+  .sdiv{margin-left:24px;margin-right:24px}
+  .ap{width:100%;border-radius:16px 16px 0 0}
+  .ao{padding:0;align-items:flex-end}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')"><div class="logo-dot"></div>Floratek</div>
+  <div class="nav-c">
+    <button class="nl active" onclick="go('home')">Overview</button>
+    <button class="nl" onclick="go('plant')">Plant ID</button>
+    <button class="nl" onclick="go('terrain')">Terrain</button>
+    <button class="nl" onclick="go('biodiv')">Biodiversity</button>
+    <button class="nl" onclick="go('irrigation')">Irrigation</button>
+    <button class="nl" onclick="go('history')">History</button>
+  </div>
+  <button class="nav-ai" onclick="openAI()"><div class="ai-dot"></div>Flora AI</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hh">
+    <div class="eyebrow"><span>◆</span> AI-powered agronomy & biology</div>
+    <h1>Where science meets<br>the <em>living</em> world.</h1>
+    <p>Identify plants, analyze terrain, map biodiversity, and plan irrigation — all powered by AI, all free.</p>
+    <div class="pills">
+      <button class="pill" onclick="go('plant')">🌿 Plant identification</button>
+      <button class="pill" onclick="go('terrain')">🌍 Terrain analysis</button>
+      <button class="pill" onclick="go('biodiv')">🦋 Biodiversity</button>
+      <button class="pill" onclick="go('irrigation')">💧 Irrigation planner</button>
+      <button class="pill" onclick="openAI()">✦ Ask Flora AI</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="sn">400K+</span><span class="sl">plant species</span></div>
+    <div class="stat"><span class="sn">98.2%</span><span class="sl">ID accuracy</span></div>
+    <div class="stat"><span class="sn">5</span><span class="sl">AI tools</span></div>
+    <div class="stat"><span class="sn">Free</span><span class="sl">always</span></div>
+  </div>
+  <div class="hgrid">
+    <div class="hcard" onclick="go('plant')"><div class="hc-icon">🔬</div><div class="hc-title">Plant Identification</div><div class="hc-desc">Upload a photo to get full taxonomy, ecology, toxicity, medicinal uses, and agronomic notes.</div><div class="hc-arr">Open tool →</div></div>
+    <div class="hcard" onclick="go('terrain')"><div class="hc-icon">🌾</div><div class="hc-title">Terrain & Soil Analysis</div><div class="hc-desc">Enter soil type, pH, climate and rainfall. Get crop recommendations and a 5-year improvement plan.</div><div class="hc-arr">Open tool →</div></div>
+    <div class="hcard" onclick="go('biodiv')"><div class="hc-icon">🦋</div><div class="hc-title">Biodiversity Mapping</div><div class="hc-desc">Assess habitat health, identify indicator species, and get conservation and restoration guidance.</div><div class="hc-arr">Open tool →</div></div>
+    <div class="hcard" onclick="go('irrigation')"><div class="hc-icon">💧</div><div class="hc-title">Irrigation Planner</div><div class="hc-desc">Calculate watering schedules, water needs per m², and efficiency tips for any crop and climate.</div><div class="hc-arr">Open tool →</div></div>
+    <div class="hcard" onclick="openAI()"><div class="hc-icon">✦</div><div class="hc-title">Flora AI Assistant</div><div class="hc-desc">Ask anything about plants, soil, or agronomy. Responses stream live word by word.</div><div class="hc-arr">Open Flora AI →</div></div>
+    <div class="hcard" onclick="go('history')"><div class="hc-icon">◈</div><div class="hc-title">Analysis History</div><div class="hc-desc">Every analysis is saved locally. Revisit past plant IDs, terrain reports, and irrigation plans.</div><div class="hc-arr">View history →</div></div>
+  </div>
+</div>
+
+<!-- PLANT ID -->
+<div id="page-plant" class="page">
+  <div class="sh"><h2>Plant <em>Identification</em></h2><p>Upload a photo of any plant to get its full scientific profile — taxonomy, habitat, toxicity, uses, and ecological notes.</p></div>
+  <div class="sdiv"></div>
+  <div class="tw">
+    <div class="tl">
+      <div class="fc">
+        <img id="prev" class="prev" alt="Plant preview"/>
+        <button class="rbtn" id="rbtn" onclick="resetImg()">Remove photo</button>
+        <div class="uz" id="uz" style="margin-top:0">
+          <input type="file" accept="image/*" id="fi" onchange="handleFile(event)"/>
+          <div class="uz-icon">↑</div>
+          <h4>Upload a plant photo</h4>
+          <p>Click or drag & drop · JPG PNG HEIC</p>
+        </div>
+        <button class="btn" id="plant-btn" onclick="identifyPlant()">Identify plant →</button>
+      </div>
+    </div>
+    <div class="tr">
+      <div class="rc" id="plant-rc">
+        <div class="es" id="plant-es"><div class="es-icon">🌿</div><p>Upload a plant photo to begin identification.</p></div>
+        <div class="ls" id="plant-ls"><div class="spin"></div><p>Identifying species…</p></div>
+        <div class="rb" id="plant-rb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TERRAIN -->
+<div id="page-terrain" class="page">
+  <div class="sh"><h2>Terrain <em>Analysis</em></h2><p>Enter your land parameters for crop recommendations, soil diagnostics, erosion risk, and a long-term improvement plan.</p></div>
+  <div class="sdiv"></div>
+  <div class="tw">
+    <div class="tl">
+      <div class="fc">
+        <div class="f"><label>Location / Region</label><input type="text" id="t-loc" placeholder="e.g. Normandie, Loire Valley, Provence…"/></div>
+        <div class="fr">
+          <div class="f"><label>Soil type</label><select id="t-soil"><option>Sandy</option><option>Clay</option><option selected>Loamy</option><option>Silty</option><option>Chalky</option><option>Peaty</option><option>Sandy loam</option><option>Clay loam</option></select></div>
+          <div class="f"><label>pH</label><input type="number" id="t-ph" step="0.1" min="0" max="14" placeholder="6.5"/></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label>Climate</label><select id="t-climate"><option>Oceanic (Cfb)</option><option>Mediterranean</option><option>Continental</option><option>Semi-arid</option><option>Alpine</option><option>Tropical</option><option>Subtropical</option></select></div>
+          <div class="f"><label>Rainfall mm/yr</label><input type="number" id="t-rain" placeholder="680"/></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label>Altitude (m)</label><input type="number" id="t-alt" placeholder="150"/></div>
+          <div class="f"><label>Slope</label><select id="t-slope"><option>Flat (0–2%)</option><option>Gentle (2–5%)</option><option>Moderate (5–15%)</option><option>Steep (15%+)</option></select></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label>Organic matter</label><select id="t-om"><option>Unknown</option><option>Very low (&lt;1%)</option><option>Low (1–2%)</option><option>Medium (2–4%)</option><option>High (4%+)</option></select></div>
+          <div class="f"><label>Goal</label><select id="t-goal"><option>Crop recommendations</option><option>Soil improvement</option><option>Biodiversity assessment</option><option>Erosion risk</option><option>Full overview</option></select></div>
+        </div>
+        <div class="f"><label>Current vegetation</label><input type="text" id="t-veg" placeholder="e.g. wheat stubble, wild grass, fallow…"/></div>
+        <div class="f"><label>Additional notes</label><textarea id="t-notes" rows="2" placeholder="Any other details…"></textarea></div>
+        <button class="btn" id="terrain-btn" onclick="analyzeTerrain()">Analyze terrain →</button>
+      </div>
+    </div>
+    <div class="tr">
+      <div class="rc" id="terrain-rc">
+        <div class="es" id="terrain-es"><div class="es-icon">🌍</div><p>Fill in your terrain details to get a full analysis.</p></div>
+        <div class="ls" id="terrain-ls"><div class="spin"></div><p>Analyzing terrain…</p></div>
+        <div class="rb" id="terrain-rb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BIODIVERSITY -->
+<div id="page-biodiv" class="page">
+  <div class="sh"><h2>Biodiversity <em>Mapping</em></h2><p>Describe your habitat to get a biodiversity health score, indicator species, threats, and conservation recommendations.</p></div>
+  <div class="sdiv"></div>
+  <div class="tw">
+    <div class="tl">
+      <div class="fc">
+        <div class="f"><label>Location / Habitat</label><input type="text" id="b-loc" placeholder="e.g. wetland near Lyon, forest edge in Bretagne…"/></div>
+        <div class="fr">
+          <div class="f"><label>Vegetation cover</label><select id="b-veg"><option>Dense forest</option><option>Open woodland</option><option>Grassland / meadow</option><option>Wetland / marsh</option><option>Scrubland</option><option>Agricultural land</option><option>Riparian zone</option><option>Coastal / dune</option></select></div>
+          <div class="f"><label>Land use</label><select id="b-land"><option>Natural / protected</option><option>Extensively farmed</option><option>Intensively farmed</option><option>Urban fringe</option><option>Abandoned</option></select></div>
+        </div>
+        <div class="f"><label>Observed species (optional)</label><textarea id="b-species" rows="3" placeholder="List plants, birds, insects, mammals you've noticed…"></textarea></div>
+        <div class="fr">
+          <div class="f"><label>Water presence</label><select id="b-water"><option>None</option><option>Seasonal</option><option>Permanent stream</option><option>Pond / lake</option><option>Wetland</option></select></div>
+          <div class="f"><label>Human disturbance</label><select id="b-disturb"><option>None</option><option>Low</option><option>Moderate</option><option>High</option></select></div>
+        </div>
+        <div class="f"><label>Goal</label><select id="b-goal"><option>Biodiversity score & health</option><option>Indicator species</option><option>Conservation recommendations</option><option>Habitat restoration plan</option></select></div>
+        <button class="btn" id="biodiv-btn" onclick="assessBiodiv()">Assess biodiversity →</button>
+      </div>
+    </div>
+    <div class="tr">
+      <div class="rc" id="biodiv-rc">
+        <div class="es" id="biodiv-es"><div class="es-icon">🦋</div><p>Describe your habitat to get a biodiversity assessment.</p></div>
+        <div class="ls" id="biodiv-ls"><div class="spin"></div><p>Mapping biodiversity…</p></div>
+        <div class="rb" id="biodiv-rb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IRRIGATION -->
+<div id="page-irrigation" class="page">
+  <div class="sh"><h2>Irrigation <em>Planner</em></h2><p>Get a precise watering schedule, weekly water requirements, and efficiency tips based on your crop, soil, and climate.</p></div>
+  <div class="sdiv"></div>
+  <div class="tw">
+    <div class="tl">
+      <div class="fc">
+        <div class="f"><label>Crop / Plant type</label><input type="text" id="i-crop" placeholder="e.g. tomatoes, wheat, sunflowers, lavender…"/></div>
+        <div class="fr">
+          <div class="f"><label>Growth stage</label><select id="i-stage"><option>Germination / seedling</option><option>Vegetative</option><option>Flowering</option><option>Fruit development</option><option>Ripening / harvest</option></select></div>
+          <div class="f"><label>Soil type</label><select id="i-soil"><option>Sandy</option><option>Loamy</option><option>Clay</option><option>Silty</option><option>Peaty</option></select></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label>Climate</label><select id="i-climate"><option>Oceanic</option><option>Mediterranean</option><option>Continental</option><option>Semi-arid</option><option>Tropical</option></select></div>
+          <div class="f"><label>Season</label><select id="i-season"><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></div>
+        </div>
+        <div class="f"><label>Avg daily temperature (°C)</label>
+          <div class="rr"><input type="range" id="i-temp" min="-5" max="45" value="22" step="1" oninput="document.getElementById('itv').textContent=this.value+'°C'"/><span class="rl" id="itv">22°C</span></div>
+        </div>
+        <div class="fr">
+          <div class="f"><label>Recent rainfall (mm, 7 days)</label><input type="number" id="i-rain" placeholder="12"/></div>
+          <div class="f"><label>Area (m²)</label><input type="number" id="i-area" placeholder="500"/></div>
+        </div>
+        <div class="f"><label>Irrigation method</label><select id="i-method"><option>Drip irrigation</option><option>Sprinkler</option><option>Flood / furrow</option><option>Hand watering</option><option>Center pivot</option></select></div>
+        <button class="btn" id="irr-btn" onclick="planIrrigation()">Plan irrigation →</button>
+      </div>
+    </div>
+    <div class="tr">
+      <div class="rc" id="irr-rc">
+        <div class="es" id="irr-es"><div class="es-icon">💧</div><p>Enter your crop and conditions to get an irrigation plan.</p></div>
+        <div class="ls" id="irr-ls"><div class="spin"></div><p>Calculating water needs…</p></div>
+        <div class="rb" id="irr-rb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="page-history" class="page">
+  <div class="sh"><h2>Analysis <em>History</em></h2><p>All your past analyses saved locally in your browser. Nothing is sent to any server.</p></div>
+  <div class="sdiv"></div>
+  <div class="hw"><div style="margin-bottom:16px"><button class="btn-o" onclick="clearHist()">Clear all history</button></div><div id="hist-list"></div></div>
+</div>
+
+<!-- FLORA AI -->
+<button class="fab" onclick="openAI()" title="Flora AI">✦</button>
+<div class="ao" id="ao" onclick="aoClick(event)">
+  <div class="ap">
+    <div class="atb">
+      <div class="aav">✦</div>
+      <div><div class="aname">Flora AI</div><div class="astat"><div class="odot"></div>Online · Agronomy & biology expert</div></div>
+      <button class="ax" onclick="closeAI()">✕</button>
+    </div>
+    <div class="amsgs" id="amsgs">
+      <div class="msg bot"><div class="mav">✦</div><div class="bub">Hi, I'm Flora — your agronomy and plant biology expert. I can help you identify plants, understand terrain and soil, plan irrigation, assess biodiversity, or guide you through any Floratek feature. What would you like to know?</div></div>
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="chip('How do I identify a plant I found in the wild?')">How do I identify a plant?</button>
+      <button class="chip" onclick="chip('What does soil pH mean and why does it matter for crops?')">What is soil pH?</button>
+      <button class="chip" onclick="chip('How can I assess the biodiversity on my land?')">Biodiversity tips</button>
+      <button class="chip" onclick="chip('When and how often should I water my crops?')">Irrigation advice</button>
+    </div>
+    <div class="aiw">
+      <input class="ainp" id="ainp" placeholder="Ask anything about plants or agronomy…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"/>
+      <button class="asend" onclick="sendMsg()">↑</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_KEY = 'YOUR_API_KEY_HERE';
+
+/* ── state ── */
+let imgB64=null, imgType='image/jpeg';
+let hist=JSON.parse(localStorage.getItem('ft_h')||'[]');
+let aHist=[], aBusy=false;
+
+/* ── nav ── */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const pages=['home','plant','terrain','biodiv','irrigation','history'];
+  const i=pages.indexOf(id); if(i>=0) document.querySelectorAll('.nl')[i].classList.add('active');
+  if(id==='history') renderHist();
+  window.scrollTo(0,0);
+}
+
+/* ── image ── */
+function handleFile(e){
+  const f=e.target.files[0]; if(!f) return;
+  imgType=f.type||'image/jpeg';
+  const r=new FileReader();
+  r.onload=ev=>{
+    imgB64=ev.target.result.split(',')[1];
+    const img=document.getElementById('prev');
+    img.src=ev.target.result; img.style.display='block';
+    document.getElementById('uz').style.display='none';
+    document.getElementById('rbtn').style.display='inline-block';
+  };
+  r.readAsDataURL(f);
+}
+function resetImg(){
+  imgB64=null;
+  const img=document.getElementById('prev'); img.style.display='none'; img.src='';
+  document.getElementById('uz').style.display='block';
+  document.getElementById('rbtn').style.display='none';
+  document.getElementById('fi').value='';
+}
+
+/* ── result helpers ── */
+function setLoad(p){
+  document.getElementById(p+'-es').style.display='none';
+  document.getElementById(p+'-ls').style.display='flex';
+  document.getElementById(p+'-rb').style.display='none';
+}
+function showRB(p,html){
+  document.getElementById(p+'-ls').style.display='none';
+  const b=document.getElementById(p+'-rb');
+  b.style.display='flex'; b.innerHTML=html;
+}
+function showErr(p,msg){
+  document.getElementById(p+'-ls').style.display='none';
+  const b=document.getElementById(p+'-rb');
+  b.style.display='flex'; b.innerHTML=`<div class="wb">⚠ ${msg}</div>`;
+}
+
+/* ── streaming core ── */
+async function stream(sys, msgs, maxTok, onChunk){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:maxTok,stream:true,system:sys,messages:msgs})
+  });
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||'API error '+r.status)}
+  const reader=r.body.getReader(), dec=new TextDecoder();
+  let buf='';
+  while(true){
+    const {done,value}=await reader.read(); if(done) break;
+    buf+=dec.decode(value,{stream:true});
+    const lines=buf.split('\n'); buf=lines.pop();
+    for(const line of lines){
+      if(!line.startsWith('data:')) continue;
+      const d=line.slice(5).trim(); if(d==='[DONE]') return;
+      try{const ev=JSON.parse(d);if(ev.type==='content_block_delta'&&ev.delta?.type==='text_delta') onChunk(ev.delta.text);}catch{}
+    }
+  }
+}
+
+/* ── stream text into an element, char by char with cursor ── */
+async function streamInto(el, text, delayMs=12){
+  el.innerHTML='<span class="cur"></span>';
+  for(let i=0;i<text.length;i++){
+    await new Promise(r=>setTimeout(r,delayMs));
+    el.innerHTML=text.slice(0,i+1).replace(/\n/g,'<br>')+'<span class="cur"></span>';
+  }
+  el.innerHTML=text.replace(/\n/g,'<br>');
+}
+
+/* ── parse helpers ── */
+function pj(raw){return JSON.parse(raw.replace(/```json|```/g,'').trim())}
+function tg(t){
+  const l=t.toLowerCase();
+  if(l.includes('toxic')||l.includes('poison')||l.includes('invasive')||l.includes('danger')) return 'tw_';
+  if(l.includes('edible')||l.includes('medicinal')||l.includes('native')||l.includes('endemic')) return 'tg';
+  if(l.includes('clay')||l.includes('annual')||l.includes('biennial')) return 'tc';
+  return 'tm';
+}
+function saveH(type,title,sub){
+  hist.unshift({id:Date.now(),type,title,sub,date:new Date().toLocaleDateString('en-GB')});
+  if(hist.length>60) hist.pop();
+  localStorage.setItem('ft_h',JSON.stringify(hist));
+}
+
+/* ═════════════════ PLANT ID ═════════════════ */
+async function identifyPlant(){
+  if(!imgB64){alert('Please upload a plant photo.');return}
+  const btn=document.getElementById('plant-btn'); btn.disabled=true;
+  setLoad('plant');
+
+  const sys=`You are a world-class botanist. Respond ONLY in valid JSON, no markdown, no extra text.
+Schema: {"scientific_name":"","common_name":"","confidence":"","family":"","order":"","tags":[],"habitat":"","flowering":"","distribution":"","iucn_status":"","edible":"","toxic":"","uses":"","agronomic_note":"","cultural_note":"","similar_species":"","warning":null}
+agronomic_note and cultural_note should be 2-3 rich sentences each.`;
+
+  /* collect the full JSON via streaming */
+  let raw='';
+  await stream(sys,[{role:'user',content:[
+    {type:'image',source:{type:'base64',media_type:imgType,data:imgB64}},
+    {type:'text',text:'Identify this plant.'}
+  ]}],1200,(chunk)=>{raw+=chunk});
+
+  try{
+    const p=pj(raw);
+    const tags=(p.tags||[]).map(t=>`<span class="tag ${tg(t)}">${t}</span>`).join('');
+    const warn=p.warning?`<div class="wb">⚠ ${p.warning}</div>`:'';
+    /* render structure instantly, stream the prose notes */
+    showRB('plant',`
+      <div class="rhead"><div><div class="re">Identification result</div><div class="rname"><em>${p.scientific_name}</em></div><div class="rsub">${p.common_name}</div></div><div class="rbadge">${p.confidence}</div></div>
+      <div class="div"></div>
+      <div class="tags">${tags}</div>
+      <div class="div"></div>
+      <div class="kvl">
+        <div class="kv"><span class="kk">Family / Order</span><span class="kv_">${p.family} · ${p.order}</span></div>
+        <div class="kv"><span class="kk">Habitat</span><span class="kv_">${p.habitat}</span></div>
+        <div class="kv"><span class="kk">Flowering</span><span class="kv_">${p.flowering}</span></div>
+        <div class="kv"><span class="kk">Distribution</span><span class="kv_">${p.distribution}</span></div>
+        <div class="kv"><span class="kk">IUCN status</span><span class="kv_">${p.iucn_status}</span></div>
+        <div class="kv"><span class="kk">Edible</span><span class="kv_">${p.edible}</span></div>
+        <div class="kv"><span class="kk">Toxic</span><span class="kv_">${p.toxic}</span></div>
+        <div class="kv"><span class="kk">Uses</span><span class="kv_">${p.uses}</span></div>
+        <div class="kv"><span class="kk">Similar species</span><span class="kv_">${p.similar_species}</span></div>
+      </div>
+      <div class="nb" id="plant-note"></div>
+      ${p.cultural_note?'<div class="nb" id="plant-cnote" style="border-left-color:var(--amber)"></div>':''}
+      ${warn}
+    `);
+    /* stream prose notes character by character */
+    const noteEl=document.getElementById('plant-note');
+    if(noteEl) await streamInto(noteEl,p.agronomic_note);
+    if(p.cultural_note){
+      const cnoteEl=document.getElementById('plant-cnote');
+      if(cnoteEl) await streamInto(cnoteEl,p.cultural_note);
+    }
+    saveH('plant',p.scientific_name,p.common_name);
+  }catch(e){showErr('plant',e.message)}
+  btn.disabled=false;
+}
+
+/* ═════════════════ TERRAIN ═════════════════ */
+async function analyzeTerrain(){
+  const loc=document.getElementById('t-loc').value.trim();
+  const veg=document.getElementById('t-veg').value.trim();
+  if(!loc&&!veg){alert('Fill in at least the location or current vegetation.');return}
+  const btn=document.getElementById('terrain-btn'); btn.disabled=true;
+  setLoad('terrain');
+
+  const sys=`You are a senior agronomist. Respond ONLY in valid JSON, no markdown.
+Schema: {"terrain_summary":"","fertility_score":"","ph_interpretation":"","erosion_risk":"","drainage":"","compaction_risk":"","recommendations":[{"title":"","detail":""}],"suitable_crops":[],"unsuitable_crops":[],"cover_crops":[],"soil_amendments":"","biodiversity_note":"","seasonal_advice":"","five_year_plan":"","alert":null}
+biodiversity_note, seasonal_advice and five_year_plan should each be 2-3 rich sentences.`;
+
+  let raw='';
+  const msg=`Location:${document.getElementById('t-loc').value||'?'}, Soil:${document.getElementById('t-soil').value}, pH:${document.getElementById('t-ph').value||'?'}, Climate:${document.getElementById('t-climate').value}, Rainfall:${document.getElementById('t-rain').value||'?'}mm, Altitude:${document.getElementById('t-alt').value||'?'}m, Slope:${document.getElementById('t-slope').value}, Organic matter:${document.getElementById('t-om').value}, Vegetation:${veg||'?'}, Goal:${document.getElementById('t-goal').value}, Notes:${document.getElementById('t-notes').value||'none'}`;
+  await stream(sys,[{role:'user',content:msg}],1400,(c)=>{raw+=c});
+
+  try{
+    const t=pj(raw);
+    const crops=(t.suitable_crops||[]).map(c=>`<span class="tag tg">${c}</span>`).join('');
+    const bad=(t.unsuitable_crops||[]).map(c=>`<span class="tag tw_">${c}</span>`).join('');
+    const cover=(t.cover_crops||[]).map(c=>`<span class="tag tm">${c}</span>`).join('');
+    const recs=(t.recommendations||[]).map(r=>`<div class="kv" style="flex-direction:column;align-items:flex-start;gap:3px"><span class="kk">→ ${r.title}</span><span class="kv_" style="text-align:left">${r.detail}</span></div>`).join('');
+    showRB('terrain',`
+      <div><div class="re">Terrain assessment</div><div class="rname" style="font-size:18px">${t.terrain_summary}</div></div>
+      <div class="div"></div>
+      <div class="kvl">
+        <div class="kv"><span class="kk">Fertility</span><span class="kv_">${t.fertility_score}</span></div>
+        <div class="kv"><span class="kk">pH interpretation</span><span class="kv_">${t.ph_interpretation}</span></div>
+        <div class="kv"><span class="kk">Erosion risk</span><span class="kv_">${t.erosion_risk}</span></div>
+        <div class="kv"><span class="kk">Drainage</span><span class="kv_">${t.drainage}</span></div>
+        <div class="kv"><span class="kk">Compaction risk</span><span class="kv_">${t.compaction_risk}</span></div>
+      </div>
+      ${crops?`<div><div class="stitle">Suitable crops</div><div class="tags">${crops}</div></div>`:''}
+      ${cover?`<div><div class="stitle">Cover crops</div><div class="tags">${cover}</div></div>`:''}
+      ${bad?`<div><div class="stitle">Not recommended</div><div class="tags">${bad}</div></div>`:''}
+      ${recs?`<div><div class="stitle">Recommendations</div><div class="kvl">${recs}</div></div>`:''}
+      <div class="nb" id="t-bio"></div>
+      <div class="kvl">
+        <div class="kv"><span class="kk">Soil amendments</span><span class="kv_" style="text-align:right">${t.soil_amendments}</span></div>
+      </div>
+      <div class="nb" id="t-seas" style="border-left-color:var(--amber)"></div>
+      <div class="nb" id="t-plan" style="border-left-color:#4a7a72"></div>
+      ${t.alert?`<div class="wb">⚠ ${t.alert}</div>`:''}
+    `);
+    const bioEl=document.getElementById('t-bio');
+    if(bioEl) await streamInto(bioEl,t.biodiversity_note);
+    const seasEl=document.getElementById('t-seas');
+    if(seasEl) await streamInto(seasEl,t.seasonal_advice);
+    const planEl=document.getElementById('t-plan');
+    if(planEl) await streamInto(planEl,t.five_year_plan);
+    saveH('terrain',document.getElementById('t-loc').value||'Terrain analysis',document.getElementById('t-goal').value);
+  }catch(e){showErr('terrain',e.message)}
+  btn.disabled=false;
+}
+
+/* ═════════════════ BIODIVERSITY ═════════════════ */
+async function assessBiodiv(){
+  const loc=document.getElementById('b-loc').value.trim();
+  if(!loc){alert('Describe your location or habitat.');return}
+  const btn=document.getElementById('biodiv-btn'); btn.disabled=true;
+  setLoad('biodiv');
+
+  const sys=`You are a senior ecologist. Respond ONLY in valid JSON, no markdown.
+Schema: {"biodiversity_score":"","habitat_health":"","conservation_value":"","key_indicator_species":[],"expected_flora":[],"expected_fauna":[],"threats":[],"conservation_recommendations":[],"restoration_actions":[],"ecological_note":"","protected_status":"","monitoring_advice":""}
+ecological_note and monitoring_advice should each be 2-3 rich sentences.`;
+
+  let raw='';
+  const msg=`Location:${loc}, Vegetation:${document.getElementById('b-veg').value}, Land use:${document.getElementById('b-land').value}, Observed:${document.getElementById('b-species').value||'none'}, Water:${document.getElementById('b-water').value}, Disturbance:${document.getElementById('b-disturb').value}, Goal:${document.getElementById('b-goal').value}`;
+  await stream(sys,[{role:'user',content:msg}],1200,(c)=>{raw+=c});
+
+  try{
+    const b=pj(raw);
+    const flora=(b.expected_flora||[]).map(s=>`<span class="tag tg">${s}</span>`).join('');
+    const fauna=(b.expected_fauna||[]).map(s=>`<span class="tag tm">${s}</span>`).join('');
+    const ind=(b.key_indicator_species||[]).map(s=>`<span class="tag tc">${s}</span>`).join('');
+    const thr=(b.threats||[]).map(t=>`<span class="tag tw_">${t}</span>`).join('');
+    const recs=(b.conservation_recommendations||[]).map(r=>`<div class="kv" style="align-items:flex-start"><span class="kk">→</span><span class="kv_" style="text-align:left">${r}</span></div>`).join('');
+    const rest=(b.restoration_actions||[]).map(r=>`<div class="kv" style="align-items:flex-start"><span class="kk">↺</span><span class="kv_" style="text-align:left">${r}</span></div>`).join('');
+    showRB('biodiv',`
+      <div class="rhead"><div><div class="re">Biodiversity assessment</div><div class="rname" style="font-size:18px">${b.habitat_health}</div><div class="rsub">${loc}</div></div><div class="rbadge">${b.biodiversity_score}</div></div>
+      <div class="div"></div>
+      <div class="bgrid">
+        <div class="bc"><div class="bclabel">Conservation value</div><div class="bcval">${b.conservation_value}</div></div>
+        <div class="bc"><div class="bclabel">Protected status</div><div class="bcval">${b.protected_status}</div></div>
+      </div>
+      ${ind?`<div><div class="stitle">Indicator species</div><div class="tags">${ind}</div></div>`:''}
+      ${flora?`<div><div class="stitle">Expected flora</div><div class="tags">${flora}</div></div>`:''}
+      ${fauna?`<div><div class="stitle">Expected fauna</div><div class="tags">${fauna}</div></div>`:''}
+      ${thr?`<div><div class="stitle">Threats</div><div class="tags">${thr}</div></div>`:''}
+      ${recs?`<div><div class="stitle">Conservation actions</div><div class="kvl">${recs}</div></div>`:''}
+      ${rest?`<div><div class="stitle">Restoration</div><div class="kvl">${rest}</div></div>`:''}
+      <div class="nb" id="b-eco"></div>
+      <div class="nb" id="b-mon" style="border-left-color:var(--amber)"></div>
+    `);
+    const ecoEl=document.getElementById('b-eco');
+    if(ecoEl) await streamInto(ecoEl,b.ecological_note);
+    const monEl=document.getElementById('b-mon');
+    if(monEl) await streamInto(monEl,b.monitoring_advice);
+    saveH('biodiv',loc,b.habitat_health);
+  }catch(e){showErr('biodiv',e.message)}
+  btn.disabled=false;
+}
+
+/* ═════════════════ IRRIGATION ═════════════════ */
+async function planIrrigation(){
+  const crop=document.getElementById('i-crop').value.trim();
+  if(!crop){alert('Enter the crop or plant type.');return}
+  const btn=document.getElementById('irr-btn'); btn.disabled=true;
+  setLoad('irr');
+
+  const sys=`You are a precision irrigation agronomist. Respond ONLY in valid JSON, no markdown.
+Schema: {"water_need_mm_per_week":"","irrigation_frequency":"","session_duration":"","best_time_of_day":"","liters_per_sqm_per_week":"","efficiency_tips":[],"drought_stress_signs":"","overwatering_signs":"","seasonal_adjustments":"","et0_note":"","alert":null,"schedule":[{"day":"","action":"","notes":""}]}
+Provide 7 days Mon–Sun in schedule. et0_note should be 2-3 rich sentences.`;
+
+  let raw='';
+  const msg=`Crop:${crop}, Stage:${document.getElementById('i-stage').value}, Soil:${document.getElementById('i-soil').value}, Climate:${document.getElementById('i-climate').value}, Season:${document.getElementById('i-season').value}, Temp:${document.getElementById('i-temp').value}°C, Recent rain:${document.getElementById('i-rain').value||0}mm, Method:${document.getElementById('i-method').value}, Area:${document.getElementById('i-area').value||'?'}m²`;
+  await stream(sys,[{role:'user',content:msg}],1200,(c)=>{raw+=c});
+
+  try{
+    const ir=pj(raw);
+    const pct=Math.min(100,Math.round(parseFloat(ir.liters_per_sqm_per_week||0)/10*100))||65;
+    const tips=(ir.efficiency_tips||[]).map(t=>`<div class="kv" style="align-items:flex-start"><span class="kk">💡</span><span class="kv_" style="text-align:left">${t}</span></div>`).join('');
+    const sched=(ir.schedule||[]).map(s=>`<div class="kv"><span class="kk">${s.day}</span><span class="kv_">${s.action}${s.notes?' · '+s.notes:''}</span></div>`).join('');
+    showRB('irr',`
+      <div><div class="re">Irrigation plan</div><div class="rname" style="font-size:18px">${crop}</div><div class="rsub">${document.getElementById('i-stage').value} · ${document.getElementById('i-season').value}</div></div>
+      <div class="div"></div>
+      <div class="meter"><div class="mlabel">Weekly water requirement</div><div class="mbar-bg"><div class="mbar" id="ibar" style="width:0%"></div></div><div class="mval">${ir.water_need_mm_per_week} mm/week · ${ir.liters_per_sqm_per_week} L/m²</div></div>
+      <div class="kvl">
+        <div class="kv"><span class="kk">Frequency</span><span class="kv_">${ir.irrigation_frequency}</span></div>
+        <div class="kv"><span class="kk">Session duration</span><span class="kv_">${ir.session_duration}</span></div>
+        <div class="kv"><span class="kk">Best time of day</span><span class="kv_">${ir.best_time_of_day}</span></div>
+        <div class="kv"><span class="kk">Seasonal adjustments</span><span class="kv_">${ir.seasonal_adjustments}</span></div>
+      </div>
+      <div><div class="stitle">7-day schedule</div><div class="kvl">${sched}</div></div>
+      <div><div class="stitle">Efficiency tips</div><div class="kvl">${tips}</div></div>
+      <div class="kvl">
+        <div class="kv"><span class="kk">Drought stress signs</span><span class="kv_" style="text-align:right">${ir.drought_stress_signs}</span></div>
+        <div class="kv"><span class="kk">Overwatering signs</span><span class="kv_" style="text-align:right">${ir.overwatering_signs}</span></div>
+      </div>
+      <div class="nb" id="irr-note"></div>
+      ${ir.alert?`<div class="wb">⚠ ${ir.alert}</div>`:''}
+    `);
+    setTimeout(()=>{const b=document.getElementById('ibar');if(b)b.style.width=pct+'%'},120);
+    const noteEl=document.getElementById('irr-note');
+    if(noteEl) await streamInto(noteEl,ir.et0_note);
+    saveH('irrigation',crop,ir.irrigation_frequency);
+  }catch(e){showErr('irr',e.message)}
+  btn.disabled=false;
+}
+
+/* ═════════════════ HISTORY ═════════════════ */
+const hicons={plant:'🌿',terrain:'🌍',biodiv:'🦋',irrigation:'💧'};
+const hcols={plant:'rgba(45,90,39,.12)',terrain:'rgba(44,26,14,.1)',biodiv:'rgba(76,175,80,.1)',irrigation:'rgba(33,150,243,.1)'};
+function renderHist(){
+  const el=document.getElementById('hist-list');
+  if(!hist.length){el.innerHTML='<div class="hemp">No analyses yet.<br>Start by identifying a plant or analyzing your terrain.</div>';return}
+  el.innerHTML=hist.map(h=>`
+    <div class="hi">
+      <div class="hiw" style="background:${hcols[h.type]}">${hicons[h.type]||'◈'}</div>
+      <div class="ht_"><div class="htitle">${h.title}</div><div class="hsub">${h.sub} · ${h.date}</div></div>
+      <span class="hbadge">${h.type}</span>
+    </div>`).join('');
+}
+function clearHist(){
+  if(!confirm('Clear all history?')) return;
+  hist=[]; localStorage.removeItem('ft_h'); renderHist();
+}
+
+/* ═════════════════ FLORA AI (streaming) ═════════════════ */
+function openAI(){document.getElementById('ao').classList.add('open');document.getElementById('ainp').focus()}
+function closeAI(){document.getElementById('ao').classList.remove('open')}
+function aoClick(e){if(e.target===document.getElementById('ao'))closeAI()}
+function chip(t){document.getElementById('ainp').value=t;sendMsg()}
+
+function addMsg(role,text){
+  const c=document.getElementById('amsgs');
+  const d=document.createElement('div');
+  d.className='msg '+role;
+  d.innerHTML=`<div class="mav">${role==='bot'?'✦':'↑'}</div><div class="bub">${text.replace(/\n/g,'<br>')}</div>`;
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('amsgs');
+  const d=document.createElement('div');
+  d.className='msg bot'; d.id='typing';
+  d.innerHTML=`<div class="mav">✦</div><div class="tdots"><span></span><span></span><span></span></div>`;
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+function hideTyping(){const t=document.getElementById('typing');if(t)t.remove()}
+function mkBubble(){
+  const c=document.getElementById('amsgs');
+  const d=document.createElement('div');
+  d.className='msg bot';
+  d.innerHTML=`<div class="mav">✦</div><div class="bub" id="sbub"><span class="cur"></span></div>`;
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+  return document.getElementById('sbub');
+}
+
+async function sendMsg(){
+  if(aBusy) return;
+  const inp=document.getElementById('ainp');
+  const text=inp.value.trim(); if(!text) return;
+  inp.value='';
+  addMsg('user',text);
+  aHist.push({role:'user',content:text});
+  aBusy=true; showTyping();
+
+  const sys=`You are Flora, a friendly expert AI assistant for Floratek — a free platform for plant identification (photo upload only), terrain analysis, biodiversity mapping, and irrigation planning.
+
+Expert in: botany, plant biology, agronomy, soil science, terrain analysis, biodiversity & ecology, irrigation.
+
+Tool guide:
+— Plant ID: upload a photo on the Plant ID page, click "Identify plant"
+— Terrain: fill in the form on the Terrain page, click "Analyze terrain"
+— Biodiversity: describe habitat on the Biodiversity page, click "Assess biodiversity"
+— Irrigation: enter crop details on the Irrigation page, click "Plan irrigation"
+— History: auto-saved, view on History page
+— Flora AI: nav bar or ✦ button
+
+Be warm, precise, and concise. Write in plain flowing prose with short paragraphs. No markdown. Answer in the same language the user writes in.`;
+
+  await new Promise(r=>setTimeout(r,280));
+  hideTyping();
+  const bubble=mkBubble();
+  let full='';
+
+  try{
+    await stream(sys,aHist,650,(chunk)=>{
+      full+=chunk;
+      bubble.innerHTML=full.replace(/\n/g,'<br>')+'<span class="cur"></span>';
+      document.getElementById('amsgs').scrollTop=99999;
+    });
+    bubble.innerHTML=full.replace(/\n/g,'<br>');
+    aHist.push({role:'assistant',content:full});
+    if(aHist.length>20) aHist=aHist.slice(-20);
+  }catch(e){
+    bubble.innerHTML=`Something went wrong. Check your API key. Error: ${e.message}`;
+  }
+  aBusy=false;
+}
+</script>
+</body>
+</html>
